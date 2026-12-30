@@ -1,0 +1,16 @@
+/* MÜHÜR/DENETİM: 22 tesis = 22 göz. 21'i kapanır; açık kalan Buşehr. Son adımda göz imleci izler. */
+SB.sahne({ id: 'muhur', darOlcek: 3.35, gecis: SB.gecis.gocuk, adlar: [['a', 'Denetim', 1.25, 0, .06, { boy: .36 }]],
+  bas: { ad: 0, goz: 0, kapa: 0, cent: 0, bak: 0, yakin: 0 },
+  durumlar: [{ ad: [1, .7, 'dusus', .6] }, { ad: [0, .8], goz: [1, 2.6, 'usta', .5] }, { kapa: [1, 4.2, 'dogrusal', .5] }, { x: [0, 3.2, 'agir'], y: [.066, 3.2, 'agir'], gen: [.44, 3.2, 'agir'], yakin: [1, 2], cent: [18, 5, 'dogrusal', 2] }, { cent: [0, 1.2], gen: [.23, 3, 'agir'], bak: [1, 2, 'usta', .8] }],
+  uni: (c) => ({ uBakis: new c.THREE.Vector2() }),
+  frag: `uniform vec2 uBakis; void main(){ vec2 p = P(); vec3 zem = kkHex(0xbfe0cf), mur = kkHex(0x0c2219), c = zem;
+    if (u_ad > 0.) { vec2 q = p / mix(1.35, 1., u_ad); float as = smoothstep(.18, .42, kkDeger(q * 38.) * .6 + kkDeger(q * 130.) * .5), cer = CZ(KUTU(q - vec2(0., .06), vec2(.72, .235)) - .012, .006); c = mix(c, mur, max(DO(sd_a(q)), cer) * mix(.72, 1., as) * smoothstep(0., .5, u_ad)); }
+    if (u_goz > 0.) for (int s = 0; s < 4; s++) { float y = .2 - float(s) * .134, n = mod(float(s), 2.) < .5 ? 6. : 5.; float kx = floor(p.x / .152 + n * .5); if (kx < 0. || kx >= n || abs(p.y - y) > .067) continue; vec2 o = vec2((kx - n * .5 + .5) * .152, y), q = p - o;
+        float sira = float(s) * 5.5 + kx, h = kkHash11(sira + 8.); bool ac = s == 1 && kx == 2.; if (ac) q = p - vec2(0., .066); float g = smoothstep(0., .15, u_goz * 1.15 - sira / 22.), k = ac ? 0. : smoothstep(0., .16, u_kapa * 1.16 - h);
+        float kirp = pow(max(0., sin(uZaman * .7 + h * 40.)), 160.) * .85; float acik = (1. - k) * (1. - kirp) * g; float X = clamp(q.x / .058, -1., 1.), kap = (1. - X * X) * .036 * acik; float d = min(kap - abs(q.y), .058 - abs(q.x)); float ye = -(1. - X * X) * .012 * k; 
+        float cizgi = max(CZ(abs(q.y) - kap, .0022) * step(abs(q.x), .058) * step(.02, acik), CZ(q.y - ye, .0022) * step(abs(q.x), .058) * k); vec2 bk = ac ? uBakis * .017 * u_bak : (vec2(kkSimplex(vec2(uZaman * .25, h * 50.)), 0.)) * .012; float ri = length(q - bk);
+        float ic = DO(d) * g * smoothstep(.0, .08, acik); if (!ac) { ic *= 1. - u_yakin; cizgi *= 1. - u_yakin; } c = mix(c, kkHex(0xf4fff9), ic); float dk = atan(q.y - bk.y, q.x - bk.x); vec3 iris = mix(kkHex(0x1f7a6c), kkHex(0x0f4a40), kkDeger(vec2(dk * 14., ri * 90.))); c = mix(c, iris, ic * DO(.0245 - ri)); c = mix(c, mur, ic * DO(.0115 - ri)); c = mix(c, vec3(1.), ic * DO(.0035 - length(q - bk - vec2(.006, .007)))); c = mix(c, mur, cizgi * g * mix(1., .55, k)); }
+    if (u_cent > 0.) { vec2 q = p - vec2(0., .066); float a = (atan(q.x, q.y) / KK_TAU); a = a < 0. ? a + 1. : a; float n = floor(a * 18.), da = (fract(a * 18.) - .5) * KK_TAU / 18. * .09, d = min(.0042 - abs(da), .012 - abs(length(q) - .092)); c = mix(c, zem, DO(.016 - abs(length(q) - .092)) * .9); c = mix(c, kkHex(0xb8241c), DO(d) * step(n + .5, u_cent)); }
+    cikti = vec4(c, 1.); }`,
+  guncelle({ u, imlec }) { u.uBakis.value.set(imlec.yx || 0, (imlec.yy || 0) * .6); },
+  adim(i, c, s) { if (s.anlik) return; if (i === 0) c.ses.cal('muhur', { guc: 1, gecikme: 1 }); if (i === 1) SB.tik(c, 22, 2.4, { bas: .5 }); if (i === 2) SB.tik(c, 21, 4, { bas: .6, ad: 'sonme', guc: .3 }); if (i === 3) SB.tik(c, 18, 4.9, { bas: 2, guc: .6 }); } });

@@ -1,0 +1,10 @@
+/* ÇATAL: tek çizgi üç yola ayrılır. Üst: durulan, orta: salınan, alt: keskinleşen. */
+SB.sahne({ id: 'catal', darOlcek: 2.6, gecis: SB.gecis.kopus, adlar: [['a', 'Üç yol', .72, -.4, .22, { boy: .18 }]],
+  bas: { ad: 0, cek: 0, b1: 0, b2: 0, b3: 0 }, durumlar: [{ gen: 1.2, y: -.07, ad: [1, 2.2, 'ikili', .8], cek: [1, 5, 'ikili', .6] }, { ad: [0, 1], b1: [1, 1.4] }, { b1: [0, 1], b2: [1, 1.4] }, { b2: [0, 1], b3: [1, 1.4] }],
+  frag: `float KOL(float x, float k){ float t = clamp((x + .28) / .9, 0., 1.), a = k * .26 * t * t * (3. - 2. * t); if (k > .5) a += .012 * sin(x * 70.) * (1. - smoothstep(0., .5, t)) * smoothstep(0., .08, t); else if (k > -.5) a += .034 * sin(x * 24. - uZaman * .8) * smoothstep(0., .25, t); else { float z = x * 17., tr = abs(fract(z) - .5) * 4. - 1.; a += tr * .07 * t * t * smoothstep(0., .1, t); } return a; }
+    void main(){ vec2 p = P(); vec3 zem = kkHex(0xf3f1ec), mur = kkHex(0x17171a), kir = kkHex(0xc8321f), c = zem; float sec = max(u_b1, max(u_b2, u_b3)), uc = mix(-1.4, .78, u_cek);
+      c = mix(c, mur, DO(sd_a(p)) * smoothstep(0., .02, u_ad * 1.03 - sr_a(p)) * step(.001, u_ad));
+      for (int i = 0; i < 3; i++) { float k = 1. - float(i), b = i == 0 ? u_b1 : i == 1 ? u_b2 : u_b3, d = 1e3, ad = pik * 1.6, x0 = p.x - 4. * ad; vec2 a = vec2(x0, KOL(x0, k)); for (int j = 1; j <= 8; j++) { float x = x0 + float(j) * ad; vec2 q = vec2(x, KOL(x, k)), pa = p - a, ba = q - a; d = min(d, length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0., 1.))); a = q; }
+        float kol = smoothstep(-.3, -.2, p.x), v = mix(1., mix(.17, 1., b), sec * kol); c = mix(c, mix(mur, kir, b * kol), CZ(d, mix(.0052, .0085, b * kol)) * step(p.x, uc) * v); vec2 e = vec2(uc, KOL(uc, k)); c = mix(c, mix(mur, kir, b), DO(.017 - length(p - e)) * v); }
+      cikti = vec4(c, 1.); }`,
+  adim(i, c, s) { if (s.anlik) return; if (i === 0) c.ses.cal('firca', { guc: .6, gecikme: .7 }); if (i === 1) c.ses.cal('yildiz', { guc: .5 }); if (i === 2) c.ses.cal('lif', { guc: .5 }); if (i === 3) c.ses.cal('yutul', { guc: .6 }); } });
