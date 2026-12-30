@@ -157,3 +157,7 @@ kbd{font:inherit;font-weight:640;color:var(--yazi);border-bottom:2px solid curre
 .dar #yardim ul{grid-template-columns:1fr}
 
 @media (prefers-reduced-motion:reduce){.serit,#harita.kapaniyor .serit{animation:belir .15s both}.serit,.ckt path,.ckt span{transition-duration:.01s}}
+#basla{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:14px;width:min(92%,560px);z-index:20}
+#basla button{padding:.7em 1.3em;border:1.5px solid var(--yazi);border-radius:999px;background:var(--zemin);color:var(--yazi);font-size:max(17px,calc(var(--b)*1.35));font-weight:520;cursor:pointer}
+#basla button:first-child{background:var(--yazi);color:var(--zemin)}
+#basla button:focus-visible{outline:3px solid var(--vurgu);outline-offset:3px}

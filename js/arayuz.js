@@ -136,7 +136,7 @@
   // ================================================================ yardım
   U.yardim = function (v) {
     const h = $('yardim'), ac = v === undefined ? acik !== 'yardim' : v; if (ac === (acik === 'yardim')) return; if (acik === 'harita') U.harita(false);
-    if (!h.firstChild) { const u = el('ul'); for (const [t, ad, k] of [['→', 'İleri', 'ileri'], ['F', 'Tam ekran', 'tamEkran'], ['←', 'Geri', 'geri'], ['N', 'Konuşmacı notları', 'notlar'], ['↓', 'Sonraki bölüm', 'bolumIleri'], ['O', 'Bütün bölümler', 'harita'], ['↑', 'Bölüm başı, önceki bölüm', 'bolumGeri'], ['M', 'Sesi kapat, aç', 'ses'], ['Home', 'Başa dön', 'bas'], ['A', 'Kendiliğinden ilerlet', 'oynat'], ['End', 'Sona git', 'son'], ['Esc', 'Kapat', 'kapat']]) { const li = el('li'), b = el('button', '', ad); b.type = 'button'; b.addEventListener('click', () => { U.yardim(false); if (k !== 'kapat') M().komut(k); }); li.append(el('kbd', '', t), b); u.append(li); } h.append(u); }
+    if (!h.firstChild) { const u = el('ul'); for (const [t, ad, k] of [['→', 'İleri', 'ileri'], ['F', 'Tam ekran', 'tamEkran'], ['←', 'Geri', 'geri'], ['N', 'Konuşmacı notları', 'notlar'], ['↓', 'Sonraki bölüm', 'bolumIleri'], ['O', 'Bütün bölümler', 'harita'], ['↑', 'Bölüm başı, önceki bölüm', 'bolumGeri'], ['M', 'Sesi kapat, aç', 'ses'], ['Home', 'Başa dön', 'bas'], ['A', 'Kendiliğinden ilerlet', 'oynat'], ['End', 'Sona git', 'son'], ['V', 'Anlatımı aç, kapat', 'anlatim'], ['Esc', 'Kapat', 'kapat']]) { const li = el('li'), b = el('button', '', ad); b.type = 'button'; b.addEventListener('click', () => { U.yardim(false); if (k !== 'kapat') M().komut(k); }); li.append(el('kbd', '', t), b); u.append(li); } h.append(u); }
     h.hidden = !ac; if (ac) { panelAc('yardim'); h.querySelector('button').focus({ preventScroll: true }); } else panelKapat();
   };
   U.acikMi = () => !!acik;
@@ -211,7 +211,7 @@
   U.kur = function () {
     kok.classList.toggle('dokunmatik', matchMedia('(pointer: coarse)').matches); if (kapali) for (const i of ['metin', 'centik', 'dugmeler', 'etiketler', 'ilkipucu', 'bildirim']) $(i).style.display = 'none';
     try { U.fontHazir = Promise.race([Promise.all(['340 40px Newsreader', 'italic 340 40px Newsreader', '440 20px "Hanken Grotesk"'].map((f) => document.fonts.load(f, ornek))), new Promise((r) => setTimeout(r, 3000))]).then(() => { const m = M(); if (blok) U.boyut(m.w, m.h, m.dar); }); } catch (e) { /* yok say */ }
-    centikKur(); const d = $('dugmeler'); for (const [ad, k] of [['Notlar', 'notlar'], ['Bölümler', 'harita'], ['Kısayollar', 'yardim']]) { const b = el('button', '', ad); b.type = 'button'; b.addEventListener('click', () => { M().komut(k); b.blur(); }); d.append(b); }
+    centikKur(); const d = $('dugmeler'); for (const [ad, k] of [['Anlatım', 'anlatim'], ['Notlar', 'notlar'], ['Bölümler', 'harita'], ['Kısayollar', 'yardim']]) { const b = el('button', '', ad); b.type = 'button'; b.addEventListener('click', () => { M().komut(k); b.blur(); }); d.append(b); }
   };
   U.dondur = function (t) { for (const a of document.getAnimations()) { try { if (a instanceof CSSTransition) a.finish(); else { a.pause(); a.currentTime = t * 1000; } } catch (e) { /* yok say */ } } };
 })();
