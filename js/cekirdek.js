@@ -755,7 +755,7 @@
     k.adim = a; k.ta = 0; k.canli.zamanliSil(); ortakYaz(k); k.canli.anlik = anlik; guvenli(k, 'adim', a, { anlik, onceki }); k.canli.anlik = false;
   }
   function kaydirHedef(k) { const y = KK.yer(k.id, k.adim); if (M.dar) return y === 'yok' ? [0, 0] : y === 'ust' ? [0, -0.13] : [0, 0.15]; return { sol: [0.17, 0], sag: [-0.17, 0], alt: [0, 0.07], ust: [0, -0.08] }[y] || [0, 0]; }
-  const ortam = (k) => { if (DENETIM) return; try { if (KK.ses && KK.ses.ortam) KK.ses.ortam(ORTAMI[k.id]); } catch (e) { hataYaz(k, 'ses.ortam', e); } };
+  const ortam = (k) => { if (DENETIM) return; try { if (KK.ses && KK.ses.ortam) KK.ses.ortam(fonKapali ? null : ORTAMI[k.id]); } catch (e) { hataYaz(k, 'ses.ortam', e); } };
   function sahneyeGir(k, a, geriMi) {
     k.t = 0; k.ta = 0; k.girildi = true; k.hata = 0; k.adim = a; k.uyumT = -1; const kh = kaydirHedef(k); Object.assign(k.kaydir, { x: kh[0], y: kh[1], vx: 0, vy: 0 }); k.perde = 1; k.perdeYer = KK.yer(k.id, a);
     guvenli(k, 'giris', { geri: geriMi }); adimaGit(k, a, { anlik: a > 0 || geriMi, onceki: -1 }); ortam(k);
@@ -826,10 +826,12 @@
   let sesAcildi = false;
   function sesAc() { if (sesAcildi || DENETIM) return; sesAcildi = true; try { if (KK.ses && KK.ses.ac) KK.ses.ac(); } catch (e) { hataYaz(null, 'ses.ac', e); } ortam(kayitlar[M.yer.s]); }
   function tamEkranAcKapa() { try { const d = document; if (!(d.fullscreenEnabled || d.webkitFullscreenEnabled)) { bildir('Tam ekran burada açılamıyor'); return; } const el = d.documentElement, p = d.fullscreenElement || d.webkitFullscreenElement ? (d.exitFullscreen || d.webkitExitFullscreen).call(d) : (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if (p && p.catch) p.catch(() => bildir('Tam ekrana izin verilmedi')); } catch (e) { bildir('Tam ekran burada açılamıyor'); } }
+  let fonKapali = false; // B: yalnız fon; adım sesleri kalır
+  function fonAyarla() { fonKapali = !fonKapali; ortam(kayitlar[M.yer.s]); bildir(fonKapali ? 'Arka plan sesi kapalı' : 'Arka plan sesi açık'); }
   function sesAyarla() { M.sessiz = !M.sessiz; try { if (KK.ses && KK.ses.sustur) KK.ses.sustur(M.sessiz); } catch (e) { hataYaz(null, 'ses', e); } bildir(M.sessiz ? 'Ses kapalı' : 'Ses açık'); }
   function oynatAyarla(v) { M.oynat = v; if (KK.arayuz) KK.arayuz.oynatDurumu(v); bildir(v ? 'Kendiliğinden ilerliyor, durdurmak için A' : 'Kendiliğinden ilerleme durdu'); }
-  const KOMUT = { ileri, geri, bolumIleri: () => bolum(1), bolumGeri: () => bolum(-1), bas: () => git(0, 0), son: () => git(SONB, 99), tamEkran: tamEkranAcKapa, ses: sesAyarla, oynat: () => oynatAyarla(!M.oynat), notlar: () => KK.arayuz && KK.arayuz.notlar(), harita: () => KK.arayuz && KK.arayuz.harita(), yardim: () => KK.arayuz && KK.arayuz.yardim() };
-  const TUS = { ArrowRight: 'ileri', PageDown: 'ileri', ' ': 'ileri', Enter: 'ileri', ArrowLeft: 'geri', PageUp: 'geri', Backspace: 'geri', ArrowDown: 'bolumIleri', ArrowUp: 'bolumGeri', Home: 'bas', End: 'son', f: 'tamEkran', m: 'ses', n: 'notlar', o: 'harita', a: 'oynat', h: 'yardim', '?': 'yardim' };
+  const KOMUT = { ileri, geri, bolumIleri: () => bolum(1), bolumGeri: () => bolum(-1), bas: () => git(0, 0), son: () => git(SONB, 99), tamEkran: tamEkranAcKapa, ses: sesAyarla, oynat: () => oynatAyarla(!M.oynat), notlar: () => KK.arayuz && KK.arayuz.notlar(), harita: () => KK.arayuz && KK.arayuz.harita(), yardim: () => KK.arayuz && KK.arayuz.yardim(), fon: fonAyarla };
+  const TUS = { ArrowRight: 'ileri', PageDown: 'ileri', ' ': 'ileri', Enter: 'ileri', ArrowLeft: 'geri', PageUp: 'geri', Backspace: 'geri', ArrowDown: 'bolumIleri', ArrowUp: 'bolumGeri', Home: 'bas', End: 'son', f: 'tamEkran', m: 'ses', n: 'notlar', o: 'harita', a: 'oynat', b: 'fon', h: 'yardim', '?': 'yardim' };
   function komut(ad) { if (KOMUT[ad]) KOMUT[ad](); }
   const kullanildi = () => KK.arayuz && KK.arayuz.kullanildi();
   function girdiKur() {

@@ -1114,92 +1114,41 @@
       return D;
     };
 
-    /* ---- ortamlar: ezgi değil mekân ---- */
-    /* olay: [ilk (sn), en az ara, en çok ara, fn(t, güç, hedef)] */
-    var ORTAM = {
-      soru: function (K) {
-        K.yat('kahve', { g: .7, suz: [['lowpass', 95]], sal: [.35, .4] }); K.yat('pembe', { g: .06, suz: [['bandpass', 380, .6]], sal: [.3, .4] });
-        K.yat('citirti', { g: .05, hiz: .7, p: .1, suz: [['highpass', 1200], ['lowpass', 4600]] }); K.yat('pembe', { g: .03, suz: [['bandpass', 3400, .8]], sal: [1.4, .6] });
-        return [];
-      },
-      kemik: function (K) { // kuru oda; ateş duvarın ötesinde
-        K.yat('pembe', { g: .12, suz: [['lowpass', 480], ['highpass', 90]], sal: [.2, .25] }); K.yat('kahve', { g: .55, p: .45, suz: [['bandpass', 150, .8]], sal: [8, .55], yanki: .25 });
-        K.yat('citirti', { g: .16, p: .55, suz: [['lowpass', 1700]], yanki: .3 }); K.yat('citirti', { g: .06, p: .4, hiz: .8, suz: [['lowpass', 3600]] });
-        return [];
-      },
-      bronz: function (K) { // körük soluk alır, ocak karşılık verir
-        var a = K.yat('kahve', { g: .75, suz: [['bandpass', 105, .7]], sal: [5, .3] }), b = K.yat('pembe', { g: .2, p: -.35, suz: [['bandpass', 520, .8]], sal: [2, .25] }), c = K.yat('pembe', { g: .05, p: .3, suz: [['bandpass', 2600, .8]], sal: [6, .4] });
-        K.lfo(a.g.gain, .17, .28); K.lfo(b.g.gain, .17, .13); K.lfo(c.g.gain, .17, .03); K.yat('citirti', { g: .07, p: .3, suz: [['lowpass', 4200]], yanki: .2 });
-        return [];
-      },
-      can: function (K) { // salonun havası; çanlar kimse vurmadan hafifçe inler
-        K.yat('pembe', { g: .09, suz: [['lowpass', 520]], sal: [.2, .3] }); K.yat('kahve', { g: .35, suz: [['lowpass', 110]], sal: [.25, .35] });
-        [192.1, 256.4, 384.2, 431.2, 646.1].forEach(function (f, i) { K.yat('pembe', { g: .42 / (1 + i * .25), p: i * .3 - .6, suz: [['bandpass', f, 70], ['bandpass', f, 30]], sal: [.35 + i * .07, .95], yanki: .4 }); });
-        return [];
-      },
-      bambu: function (K) {
-        K.yat('yaprak', { g: .3, p: -.5, suz: [['lowpass', 7000]], sal: [.42, .85] }); K.yat('yaprak', { g: .26, p: .5, hiz: .86, suz: [['lowpass', 6200]], sal: [.33, .85] });
-        K.yat('pembe', { g: .22, suz: [['bandpass', 720, .6]], sal: [.4, .7], fsal: [0, .5, 260] }); K.yat('kahve', { g: .22, suz: [['bandpass', 190, .7]], sal: [.4, .5] });
-        return [
-          [4.5, 13, 23, function (t, h) { ver('kus#' + Math.floor(r() * 3), { t: t, g: .021, p: r.ara(-.8, .8), hiz: r.ara(.96, 1.04), hedef: h.cikis, ek: h.ek, yanki: .035, alc: 5200 }); }],
-          [9, 11, 21, function (t, h) { ver('kus2#' + Math.floor(r() * 3), { t: t, g: .008, p: r.ara(-1, 1), hiz: r.ara(.94, 1.06), hedef: h.cikis, ek: h.ek, yanki: .025, alc: 6000 }); }],
-          [2.5, 5, 12, function (t, h) { ver('bambut#' + Math.floor(r() * 4), { t: t, g: r.ara(.02, .055), p: r.ara(-.9, .9), hiz: r.ara(.8, 1.1), hedef: h.cikis, ek: h.ek, yanki: .03, alc: 2600 }); }]
-        ];
-      },
-      yedi: function (K) { // sancak bezi, ufukta davul
-        K.yat('pembe', { g: .3, p: -.4, suz: [['bandpass', 520, .8]], sal: [6, .8] }); K.yat('pembe', { g: .22, p: .5, suz: [['bandpass', 380, .8]], sal: [4.4, .85] }); K.yat('kahve', { g: .8, suz: [['lowpass', 120]], sal: [.4, .5] });
-        return [[2.2, 4.4, 7.5, function (t, h) { var g = r.ara(.05, .085); ver('davul#' + Math.floor(r() * 3), { t: t, g: g, p: r.ara(-.5, .5), hedef: h.cikis, ek: h.ek, alc: 420, yanki: g * 5 }); if (r() < .5) ver('davul#0', { t: t + .42, g: g * .6, hedef: h.cikis, ek: h.ek, alc: 360, yanki: g * 3 }); }]];
-      },
-      kil: function (K) { // toprağın altı: kulakta basınç
-        K.yat('kahve', { g: 1.5, suz: [['lowpass', 78]], sal: [.22, .5] }); K.yat('kahve', { g: 1.1, suz: [['bandpass', 57, 5]], sal: [.3, .7] }); K.yat('pembe', { g: .06, suz: [['bandpass', 260, .7]], sal: [.25, .5], yanki: .2 });
-        return [[3, 6, 14, function (t, h) { ver('toprak#' + Math.floor(r() * 4), { t: t, g: r.ara(.012, .03), p: r.ara(-1, 1), hiz: r.ara(1.1, 1.5), ofs: .12, hedef: h.cikis, ek: h.ek, alc: 1500, yanki: .03 }); }]];
-      },
-      civa: function (K) {
-        K.yat('kabarcik', { g: .55, hiz: .17, suz: [['lowpass', 420, .7]], sal: [.4, .6], yanki: .5 }); K.yat('kahve', { g: .9, suz: [['bandpass', 54, 3]], sal: [.3, .6] }); K.yat('kahve', { g: .6, suz: [['bandpass', 81, 5]], sal: [.36, .7] });
-        [1243, 1871, 2714].forEach(function (f, i) { K.yat('pembe', { g: .14 / (1 + i * .5), p: i * .6 - .6, suz: [['bandpass', f, 60]], sal: [.4 + i * .1, .95], yanki: .8 }); });
-        return [[3, 5, 11, function (t, h) { var g = r.ara(.03, .06); ver('civa#' + Math.floor(r() * 4), { t: t, g: g, p: r.ara(-.9, .9), hiz: r.ara(.7, .95), hedef: h.cikis, ek: h.ek, alc: 1600, yanki: g * 1.6 }); }]];
-      },
-      sur: function (K) { // vadi: iki yamaç arasında dolaşan rüzgâr
-        K.yat('pembe', { g: .5, p: -.5, suz: [['bandpass', 360, 1.1]], sal: [.36, .85], fsal: [0, .4, 160] }); K.yat('pembe', { g: .42, p: .55, suz: [['bandpass', 540, 1.3]], sal: [.3, .85], fsal: [0, .5, 220] });
-        K.yat('pembe', { g: .32, p: .15, suz: [['bandpass', 860, 13]], sal: [.45, .95], fsal: [0, .55, 150], yanki: .3 }); K.yat('kahve', { g: .6, suz: [['lowpass', 150]], sal: [.4, .6] });
-        return [];
-      },
-      ipek: function (K) { // sıcak rüzgâr, kum sırtında ince akış
-        K.yat('pembe', { g: .34, p: -.35, suz: [['bandpass', 270, .6]], sal: [.32, .7], fsal: [0, .3, 90] }); K.yat('kahve', { g: .4, p: .3, suz: [['bandpass', 140, .7]], sal: [.3, .6] });
-        K.yat('pembe', { g: .16, p: .45, suz: [['highpass', 3400], ['lowpass', 8200]], sal: [.55, .95] }); K.yat('pembe', { g: .11, p: -.55, suz: [['highpass', 4300], ['lowpass', 9000]], sal: [.7, .95] });
-        return [];
-      },
-      kagit: function (K) { // neredeyse hiç
-        K.yat('pembe', { g: .1, suz: [['bandpass', 900, .35]], sal: [.2, .3] }); K.yat('kahve', { g: .12, suz: [['lowpass', 160]], sal: [.2, .3] });
-        return [[3.5, 7, 15, function (t, h) { ver('kagit#' + Math.floor(r() * 5), { t: t, g: r.ara(.018, .042), p: r.ara(-.8, .8), hiz: r.ara(.8, 1.1), hedef: h.cikis, ek: h.ek, alc: 5200, yanki: .012 }); }]];
-      },
-      son: function (K) {
-        K.yat('pembe', { g: .11, suz: [['bandpass', 420, .5]], sal: [.2, .3] }); K.yat('kahve', { g: .4, suz: [['lowpass', 105]], sal: [.3, .45] }); K.yat('citirti', { g: .035, hiz: .7, p: .2, suz: [['lowpass', 3800]] });
-        return [];
-      }
-    };
-    var TEL_ARA = { soru: [5, 13, 21], can: [9, 24, 38], kil: [5, 15, 24], civa: [4, 10, 18], kagit: [5, 13, 22], bambu: [5, 9, 16], ipek: [4, 8, 14] };
-    var TEL_GUC = { soru: .085, kemik: .07, bronz: .08, can: .05, bambu: .055, yedi: .075, kil: .09, civa: .06, sur: .08, ipek: .07, kagit: .045, son: .08 };
-
+    /* ---- fon: gürültü yok, davul yok, telli yok. Soluk alan yumuşak akorlar ----
+       Her soluk yavaşça yükselir, söner ve arkasında birkaç saniye sessizlik bırakır. Bütün bölümler
+       re çevresinde akraba akorlar kullanır; bölüm değişirken uyumsuzluk olmaz. Akor: Hz listesi. */
+    var FON = {
+      soru:  { a: [[146.83, 220, 293.66], [130.81, 220, 329.63]], g: .75, y: .2, cam: [587.33, 880] },          // kapak: açık, bekleyen
+      kagit: { a: [[174.61, 261.63, 349.23, 440], [146.83, 220, 349.23, 440]], g: .7, cam: [698.46, 880, 1046.5] }, // oran, iz, üç yol: aydınlık
+      ipek:  { a: [[196, 293.66, 349.23], [174.61, 261.63, 392]], g: .75, cam: [783.99, 587.33] },        // şehir: gece
+      bronz: { a: [[146.83, 220, 261.63], [174.61, 220, 293.66]], g: .8, cam: [523.25, 440] },           // kilogram: ağır
+      sur:   { a: [[110, 146.83, 220], [116.54, 174.61, 220]], g: .85, cam: [] },                        // yeraltı: karanlık, süssüz
+      can:   { a: [[174.61, 261.63, 392], [196, 293.66, 440]], g: .7, cam: [783.99, 1046.5] },           // denetim: berrak
+      yedi:  { a: [[116.54, 174.61, 261.63], [130.81, 196, 293.66]], g: .8, cam: [523.25, 698.46] },     // masa: kararsız
+      son:   { a: [[146.83, 220, 293.66], [146.83, 220, 329.63]], g: .75, cam: [587.33] }                // son sayım: kapağa dönüş
+    }, ORTAM = FON;
+    function ton(h, t, hz, guc, yuk, dur, son, pan, yanki) { // bir ses: hafifçe ayrı akortlu iki sinüs, zayıf bir üst ses
+      var z = ctx.createGain(), p = panla(pan, h.cikis), y = kazanc(yanki, h.ek), bit = t + yuk + dur + son, n = 0, D = [z, p, y];
+      z.gain.setValueAtTime(0, t); z.gain.setTargetAtTime(guc, t, yuk / 3); z.gain.setTargetAtTime(0, t + yuk + dur, son / 5); z.connect(p); p.connect(y);
+      [[1.0009, .5], [.9991, .5], [2, .07]].forEach(function (q) { var o = ctx.createOscillator(), g = kazanc(q[1], z); o.frequency.value = hz * q[0]; o.connect(g); o.start(t); o.stop(bit); D.push(o, g); n++; o.onended = function () { if (--n === 0) birak(D); }; });
+    }
     var suan = null, eskiler = [];
     function ortamKur(id, t) {
-      var K = katman(t, ortamYol, ekYol), a = TEL_ARA[id] || [4, 9, 17], sr = 0, L = TELLER[id];
-      K.id = id; K.olay = (ORTAM[id](K) || []).map(function (q) { return { t: t + q[0] * r.ara(.8, 1.2), a: q[1], b: q[2], f: q[3] }; });
-      K.olay.push({ t: t + a[0], a: a[1], b: a[2], f: function (z, h) { // telli: sırayla ama ara sıra şaşırır
-        var g = TEL_GUC[id] * r.ara(.65, 1); ver('tel#' + L[sr % L.length], { t: z, g: g, p: r.ara(-.35, .35), hedef: h.cikis, ek: h.ek, yanki: g * (mekan === 'mezar' ? 1.3 : .7) }); sr += r() < .75 ? 1 : 2;
-      } });
-      K.duzey(dB(ORTAM_DB[id]), t, .62);
+      var K = katman(t, ortamYol, ekYol), F = FON[id], s = 0; K.id = id;
+      K.olay = [{ t: t + .3, a: 17, b: 21, f: function (z, h) { var A = F.a[s++ % F.a.length]; A.forEach(function (f, i) { ton(h, z + i * .7, f, .021 * F.g * Math.pow(146.83 / f, .55), 4.5, 3, 7, (i / (A.length - 1) - .5) * .7, .5 * (F.y || 1)); }); } }];
+      if (F.cam.length) K.olay.push({ t: t + r.ara(7, 10), a: 19, b: 33, f: function (z, h) { ton(h, z, F.cam[Math.floor(r() * F.cam.length)], .0045, .12, .1, 5, r.ara(-.5, .5), .9 * (F.y || 1)); } });
+      K.duzey(1, t, .5);
       return K;
     }
     M.ortam = function (id) {
       id = id == null ? null : sade(id); if (id !== null && !ORTAM[id]) return;
       if (id === bolum && (suan || id === null)) return;
-      var t = simdi(), gerek = ['doku#pembe', 'doku#kahve', 'doku#kontrol', 'doku#citirti', 'doku#yaprak', 'doku#kabarcik'], eksik = null;
+      var t = simdi(), gerek = [], eksik = null;
       gerek.forEach(function (k) { if (!tampon(k)) eksik = k; });
       donguler.slice().forEach(function (D) { if (t - D.dogus < 1.2 && !D.tasindi) { D.bolum = id; D.tasindi = true; } // yeni sahne ortamdan önce başlatmış olabilir
          else if (D.bolum !== id) D.uyut(.45); }); // sahipsiz döngü söner
       ezgiDur();
-      if (suan) { suan.sustur(t, .55); eskiler.push(suan); suan = null; }
+      if (suan) { suan.sustur(t, .9); eskiler.push(suan); suan = null; }
       bolum = id; if (!id) return;
       mekan = BOLUM[id][0]; pay = BOLUM[id][1]; ekBagla();
       ortamAyar(1, t, .3);
