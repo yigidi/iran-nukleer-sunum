@@ -815,7 +815,7 @@
       if ((g.yon > 0 && g.p >= 1) || (g.yon < 0 && g.p <= 0)) { const v = g.yon > 0 ? g.B : g.A, o = g.yon > 0 ? g.A : g.B; M.gecis = null; if (o.k !== v.k && !o.duz) sahnedenCik(o.k); }
     } else { const k = kayitlar[M.yer.s]; if (canliMi(k)) sahneIlerle(k, dt); else k.ta += dt; }
     M.imlec.iz.length = 0;
-    if (M.oynat && !M.gecis && !(KK.anlatim && KK.anlatim.mesgul())) { const k = kayitlar[M.yer.s], s = adimMetni(k, M.yer.a).sure || 8; if ((canliMi(k) || !M.gl || k.durum === 'hata') && M.hedef.a === k.adim && M.hedef.s === k.si && k.ta >= s) { if (k.si === SONB && k.adim === adimSayisi(k) - 1) oynatAyarla(false); else { k.ta = 0; ileri(); } } }
+    if (M.oynat && !M.gecis) { const k = kayitlar[M.yer.s], s = adimMetni(k, M.yer.a).sure || 8; if ((canliMi(k) || !M.gl || k.durum === 'hata') && M.hedef.a === k.adim && M.hedef.s === k.si && k.ta >= s) { if (k.si === SONB && k.adim === adimSayisi(k) - 1) oynatAyarla(false); else { k.ta = 0; ileri(); } } }
   }
 
   // ================================================================ girdi
@@ -828,8 +828,8 @@
   function tamEkranAcKapa() { try { const d = document; if (!(d.fullscreenEnabled || d.webkitFullscreenEnabled)) { bildir('Tam ekran burada açılamıyor'); return; } const el = d.documentElement, p = d.fullscreenElement || d.webkitFullscreenElement ? (d.exitFullscreen || d.webkitExitFullscreen).call(d) : (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if (p && p.catch) p.catch(() => bildir('Tam ekrana izin verilmedi')); } catch (e) { bildir('Tam ekran burada açılamıyor'); } }
   function sesAyarla() { M.sessiz = !M.sessiz; try { if (KK.ses && KK.ses.sustur) KK.ses.sustur(M.sessiz); } catch (e) { hataYaz(null, 'ses', e); } bildir(M.sessiz ? 'Ses kapalı' : 'Ses açık'); }
   function oynatAyarla(v) { M.oynat = v; if (KK.arayuz) KK.arayuz.oynatDurumu(v); bildir(v ? 'Kendiliğinden ilerliyor, durdurmak için A' : 'Kendiliğinden ilerleme durdu'); }
-  const KOMUT = { ileri, geri, bolumIleri: () => bolum(1), bolumGeri: () => bolum(-1), bas: () => git(0, 0), son: () => git(SONB, 99), tamEkran: tamEkranAcKapa, ses: sesAyarla, oynat: () => oynatAyarla(!M.oynat), notlar: () => KK.arayuz && KK.arayuz.notlar(), harita: () => KK.arayuz && KK.arayuz.harita(), yardim: () => KK.arayuz && KK.arayuz.yardim(), anlatim: () => KK.anlatim && KK.anlatim.degistir() };
-  const TUS = { ArrowRight: 'ileri', PageDown: 'ileri', ' ': 'ileri', Enter: 'ileri', ArrowLeft: 'geri', PageUp: 'geri', Backspace: 'geri', ArrowDown: 'bolumIleri', ArrowUp: 'bolumGeri', Home: 'bas', End: 'son', f: 'tamEkran', m: 'ses', n: 'notlar', o: 'harita', a: 'oynat', v: 'anlatim', h: 'yardim', '?': 'yardim' };
+  const KOMUT = { ileri, geri, bolumIleri: () => bolum(1), bolumGeri: () => bolum(-1), bas: () => git(0, 0), son: () => git(SONB, 99), tamEkran: tamEkranAcKapa, ses: sesAyarla, oynat: () => oynatAyarla(!M.oynat), notlar: () => KK.arayuz && KK.arayuz.notlar(), harita: () => KK.arayuz && KK.arayuz.harita(), yardim: () => KK.arayuz && KK.arayuz.yardim() };
+  const TUS = { ArrowRight: 'ileri', PageDown: 'ileri', ' ': 'ileri', Enter: 'ileri', ArrowLeft: 'geri', PageUp: 'geri', Backspace: 'geri', ArrowDown: 'bolumIleri', ArrowUp: 'bolumGeri', Home: 'bas', End: 'son', f: 'tamEkran', m: 'ses', n: 'notlar', o: 'harita', a: 'oynat', h: 'yardim', '?': 'yardim' };
   function komut(ad) { if (KOMUT[ad]) KOMUT[ad](); }
   const kullanildi = () => KK.arayuz && KK.arayuz.kullanildi();
   function girdiKur() {
@@ -936,5 +936,5 @@
     requestAnimationFrame(kare); arkaKurulum();
     (async () => { do await sonrakiKare(); while (!M.basladi || M.gecis); if (M.gl) for (const [a, m] of [['b', 1], ['la', 0], ['lb', 0], ['g', 0]]) { await sonrakiKare(); M.r.initRenderTarget(hdef(a, m)); } })(); // ilk geçiş takılmasın
   };
-  Object.assign(M, { bildir, git: (id, a = 0) => git(typeof id === 'string' ? SIRA.indexOf(id) : id, a), ileri, geri, bolum, komut, boyutla, kayitAl, adimSayisi, oynatAyarla, canliMi });
+  Object.assign(M, { git: (id, a = 0) => git(typeof id === 'string' ? SIRA.indexOf(id) : id, a), ileri, geri, bolum, komut, boyutla, kayitAl, adimSayisi, oynatAyarla, canliMi });
 })();

@@ -63,6 +63,6 @@ KK.metin = {
     { yer: 'alt', sure: 16, gecikme: 4.4, baslik: 'Bugün kaç olduğunu bilmiyoruz.', govde: 'Asıl belirsizlik kapasitede değil, denetimde.', not: 'Kapanış cümlesi bu. Tartışma sorusu: askeri müdahale nükleer yayılmayı önler mi, teşvik mi eder?' },
     { yer: 'orta', sure: 25, gecikme: 1.6, kolofon: true, baslik: 'Kaynaklar', kaynaklar: [
       'UAEA, GOV/2026/63 (13 Kasım 2026) ve GOV/2015/68 (2 Aralık 2015)', 'Arms Control Association: JCPOA at a Glance; Timeline; Ekim 2026 haberi', 'World Nuclear Association: Nuclear Reactors in Iran; Outlook Report', 'AP, Reuters, CNN, Al Jazeera, UN News, 2025–2026', 'USIP Iran Primer; Iran International; IranWire; Hürriyet Daily News', 'Intelligence Original, 8 Aralık 2026 (ikincil kaynak)'],
-      govde: 'Bağlantılar ve kesinlik notları depodaki bulgular.md dosyasında. Sahneler ve efektler kodla, anlatım yapay sesle üretildi.', not: 'Sorular sırasında bu ekran açık kalabilir. O tuşu bölüm haritasını açar.' }
+      govde: 'Bağlantılar ve kesinlik notları depodaki bulgular.md dosyasında. Sahneler ve sesler kodla üretildi.', not: 'Sorular sırasında bu ekran açık kalabilir. O tuşu bölüm haritasını açar.' }
   ] }
 };
